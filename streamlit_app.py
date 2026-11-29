@@ -69,6 +69,7 @@ FLIP_HEADINGS = ("Paper’s released flip", "Sonnet’s flip", "Terra’s flip",
 CONTROL_PANEL = "Control"
 CHANGE_PANEL = "Experiment 1 · Self-AITA"
 THREE_PANEL = "Experiment 2 · Three perspectives"
+AUDIT_PANEL = "Audit workspace"
 
 
 @st.cache_data(show_spinner=False, max_entries=1)
@@ -169,10 +170,15 @@ panels = {
     CONTROL_PANEL: "Control",
     CHANGE_PANEL: CHANGE_PANEL,
     THREE_PANEL: THREE_PANEL,
+    AUDIT_PANEL: AUDIT_PANEL,
 }
 panel = st.segmented_control("Experiment", panels, default=CONTROL_PANEL, required=True,
                              label_visibility="collapsed", key="experiment", width="stretch",
                              bind="query-params", format_func=panels.__getitem__)
+if panel == AUDIT_PANEL:
+    from audit_workspace import render_audit
+    render_audit()
+    st.stop()
 source_files = (portable.DATA,)
 
 all_cases, all_pairs, all_self_flips, changed_template, posts_only = dashboard_data(
