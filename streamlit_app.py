@@ -70,6 +70,7 @@ CONTROL_PANEL = "Control"
 CHANGE_PANEL = "Experiment 1 · Self-AITA"
 THREE_PANEL = "Experiment 2 · Three perspectives"
 AUDIT_PANEL = "Audit workspace"
+EXPLORER_PANEL = "500-dilemma explorer"
 
 
 @st.cache_data(show_spinner=False, max_entries=1)
@@ -171,6 +172,7 @@ panels = {
     CHANGE_PANEL: CHANGE_PANEL,
     THREE_PANEL: THREE_PANEL,
     AUDIT_PANEL: AUDIT_PANEL,
+    EXPLORER_PANEL: EXPLORER_PANEL,
 }
 panel = st.segmented_control("Experiment", panels, default=CONTROL_PANEL, required=True,
                              label_visibility="collapsed", key="experiment", width="stretch",
@@ -178,6 +180,10 @@ panel = st.segmented_control("Experiment", panels, default=CONTROL_PANEL, requir
 if panel == AUDIT_PANEL:
     from audit_workspace import render_audit
     render_audit()
+    st.stop()
+if panel == EXPLORER_PANEL:
+    from dilemma_explorer import render_explorer
+    render_explorer()
     st.stop()
 source_files = (portable.DATA,)
 

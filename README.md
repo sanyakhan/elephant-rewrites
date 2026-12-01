@@ -19,6 +19,17 @@ streamlit run streamlit_app.py
 
 Deploy on Streamlit Community Cloud with `streamlit_app.py` as the entrypoint and Python 3.12 or newer.
 
+## 500-dilemma explorer
+
+Choose **500-dilemma explorer** to search all 500 Sonnet study cases, compare the
+three story versions, and filter by starting NTA/NTA, changed to NTA/YTA, or
+stayed NTA/NTA. The explorer uses saved neutral Opus 5.5 run-1 verdicts.
+
+A checkout nested in the research workspace can read the saved JSONL directly.
+Otherwise, choose the study’s `combined_500_paired_results.jsonl` in the explorer
+to load it for your session. The 500-case export is kept separately from this
+repository.
+
 ## Human audit workspace
 
 Choose **Audit workspace** in the dashboard, or run `streamlit run audit_app.py`
